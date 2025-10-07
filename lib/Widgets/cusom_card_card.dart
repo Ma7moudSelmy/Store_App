@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:store_app/Models/Product_Model.dart';
 
 class CustomCard extends StatelessWidget {
-  const CustomCard({super.key});
-
+  CustomCard({required this.product, super.key});
+  ProductModel product;
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -31,7 +32,7 @@ class CustomCard extends StatelessWidget {
                     'HandBag LV',
                     style: TextStyle(color: Colors.grey, fontSize: 16),
                   ),
-                  SizedBox(height: 15),
+                  SizedBox(height: 5),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -50,8 +51,8 @@ class CustomCard extends StatelessWidget {
 
         Positioned(
           right: 20,
-          top: -40,
-          child: Image.asset("assets/images/download.jpeg", height: 120),
+          top: -55,
+          child: Image.network(product.image, height: 120),
         ),
       ],
     );

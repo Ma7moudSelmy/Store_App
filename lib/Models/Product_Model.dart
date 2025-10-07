@@ -14,6 +14,7 @@ class ProductModel {
     required this.image,
     required this.rating,
   });
+
   factory ProductModel.fromJson(Map<String, dynamic> json) {
     return ProductModel(
       id: json['id'],
@@ -33,6 +34,6 @@ class Rating {
   Rating({required this.rate, required this.count});
 
   factory Rating.fromJson(Map<String, dynamic> json) {
-    return Rating(rate: json['rate'], count: json['count']);
+    return Rating(rate: (json['rate'] as num).toDouble(), count: json['count']);
   }
 }
