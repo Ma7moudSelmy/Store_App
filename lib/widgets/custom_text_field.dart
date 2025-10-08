@@ -2,33 +2,30 @@ import 'package:flutter/material.dart';
 
 class CustomTextField extends StatelessWidget {
   CustomTextField({
-    super.key,
-    this.hinttext,
+    this.hintText,
     this.inputType,
-    required this.onChanged,
+    this.onChanged,
     this.obscureText = false,
   });
-  String? hinttext;
-  bool? obscureText;
+  Function(String)? onChanged;
+  String? hintText;
   TextInputType? inputType;
-  Function(String?) onChanged;
+  bool? obscureText;
   @override
   Widget build(BuildContext context) {
     return TextField(
       obscureText: obscureText!,
-      keyboardType: inputType,
-
       onChanged: onChanged,
+      keyboardType: inputType,
       decoration: InputDecoration(
-        hintText: hinttext,
-
+        hintText: hintText,
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(8),
         ),
         border: OutlineInputBorder(
           borderSide: BorderSide(),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(8),
         ),
       ),
     );

@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:store_app/screens/Home_page.dart';
+import 'package:http/http.dart' as http;
+
+import 'package:store_app/screens/home_page.dart';
 import 'package:store_app/screens/update_product_page.dart';
 
 void main() {
-  runApp(const store_app());
+  runApp(const StoreApp());
 }
 
-class store_app extends StatelessWidget {
-  const store_app({super.key});
+class StoreApp extends StatelessWidget {
+  const StoreApp({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
       routes: {
-        HomePage.id: (context) => const HomePage(),
+        HomePage.id: (context) => HomePage(),
         UpdateProductPage.id: (context) => UpdateProductPage(),
       },
       initialRoute: HomePage.id,

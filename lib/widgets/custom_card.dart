@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:store_app/Models/Product_Model.dart';
+
+import 'package:store_app/models/product_model.dart';
 import 'package:store_app/screens/update_product_page.dart';
 
 class CustomCard extends StatelessWidget {
-  CustomCard({required this.product, super.key});
+  CustomCard({required this.product, Key? key}) : super(key: key);
+
   ProductModel product;
   @override
   Widget build(BuildContext context) {
-    ProductModel products =
-        ModalRoute.of(context)!.settings.arguments as ProductModel;
     return GestureDetector(
       onTap: () {
         Navigator.pushNamed(context, UpdateProductPage.id, arguments: product);
@@ -20,18 +20,21 @@ class CustomCard extends StatelessWidget {
             decoration: BoxDecoration(
               boxShadow: [
                 BoxShadow(
-                  blurRadius: 40,
-                  color: Colors.grey.withOpacity(1),
-                  spreadRadius: 0,
-                  offset: Offset(10, 5),
+                  blurRadius: 50,
+                  color: Colors.grey.withOpacity(.1),
+                  spreadRadius: 20,
+                  offset: Offset(10, 10),
                 ),
               ],
             ),
             child: Card(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
               elevation: 10,
               child: Padding(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
+                  horizontal: 16,
                   vertical: 16,
                 ),
                 child: Column(
@@ -42,14 +45,14 @@ class CustomCard extends StatelessWidget {
                       product.title.substring(0, 6),
                       style: TextStyle(color: Colors.grey, fontSize: 16),
                     ),
-                    SizedBox(height: 5),
+                    SizedBox(height: 3),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
                           r'$'
                           '${product.price.toString()}',
-                          style: TextStyle(color: Colors.black, fontSize: 16),
+                          style: TextStyle(fontSize: 16),
                         ),
                         Icon(Icons.favorite, color: Colors.red),
                       ],
@@ -59,12 +62,10 @@ class CustomCard extends StatelessWidget {
               ),
             ),
           ),
-
           Positioned(
-            width: 100,
-            right: 20,
-            top: -55,
-            child: Image.network(product.image, height: 120),
+            right: 32,
+            top: -60,
+            child: Image.network(product.image, height: 100, width: 100),
           ),
         ],
       ),

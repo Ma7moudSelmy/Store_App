@@ -1,28 +1,32 @@
 import 'package:flutter/material.dart';
-import 'package:store_app/Models/Product_Model.dart';
-import 'package:store_app/Widgets/cusom_card_card.dart';
-import 'package:store_app/services/Get_all_products_Services.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+
+import 'package:store_app/models/product_model.dart';
+import 'package:store_app/services/get_all_product_service.dart';
+import 'package:store_app/widgets/custom_card.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
-  static String id = 'HomePage';
+  const HomePage({Key? key}) : super(key: key);
+  static String id = 'HomePAge';
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         actions: [
-          IconButton(onPressed: () {}, icon: Icon(Icons.shopping_cart)),
+          IconButton(
+            onPressed: () {},
+            icon: Icon(FontAwesomeIcons.cartPlus, color: Colors.black),
+          ),
         ],
-        centerTitle: true,
-        title: Text("New Trend", style: TextStyle(color: Colors.black)),
-
-        elevation: 0,
         backgroundColor: Colors.white,
+        elevation: 0,
+        centerTitle: true,
+        title: Text('New Trend', style: TextStyle(color: Colors.black)),
       ),
       body: Padding(
-        padding: const EdgeInsets.only(left: 16, right: 16, top: 60),
+        padding: const EdgeInsets.only(left: 16, right: 16, top: 65),
         child: FutureBuilder<List<ProductModel>>(
-          future: AllProductsServices().getAllProducts(),
+          future: AllProductsService().getAllProducts(),
           builder: (context, snapshot) {
             if (snapshot.hasData) {
               List<ProductModel> products = snapshot.data!;
@@ -31,7 +35,7 @@ class HomePage extends StatelessWidget {
                 clipBehavior: Clip.none,
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
-                  childAspectRatio: 1.1,
+                  childAspectRatio: 1.5,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 100,
                 ),
