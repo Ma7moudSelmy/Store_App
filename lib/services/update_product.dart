@@ -1,7 +1,7 @@
 import 'package:store_app/Models/Product_Model.dart';
 import 'package:store_app/helper/api.dart';
 
-class UpdateProduct {
+class UpdateProductServices {
   Future<ProductModel> updateProduct({
     required String title,
     required String price,
@@ -9,7 +9,7 @@ class UpdateProduct {
     required String image,
     required String category,
   }) async {
-    Map<String, dynamic> data = await Api().post(
+    Map<String, dynamic> data = await Api().put(
       url: "https://fakestoreapi.com/products",
       body: {
         "title": title,

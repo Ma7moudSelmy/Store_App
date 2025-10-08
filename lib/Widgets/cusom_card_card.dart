@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:store_app/Models/Product_Model.dart';
 import 'package:store_app/screens/update_product_page.dart';
-import 'package:store_app/services/update_product.dart';
 
 class CustomCard extends StatelessWidget {
   CustomCard({required this.product, super.key});
   ProductModel product;
   @override
   Widget build(BuildContext context) {
+    ProductModel products =
+        ModalRoute.of(context)!.settings.arguments as ProductModel;
     return GestureDetector(
       onTap: () {
-        Navigator.pushNamed(context, UpdateProductPage.id);
+        Navigator.pushNamed(context, UpdateProductPage.id, arguments: product);
       },
       child: Stack(
         clipBehavior: Clip.none,

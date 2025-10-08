@@ -1,25 +1,23 @@
 import 'package:flutter/material.dart';
 
-class CustomFormTextField extends StatelessWidget {
-  CustomFormTextField({
+class CustomTextField extends StatelessWidget {
+  CustomTextField({
     super.key,
     this.hinttext,
+    this.inputType,
     required this.onChanged,
     this.obscureText = false,
   });
   String? hinttext;
   bool? obscureText;
+  TextInputType? inputType;
   Function(String?) onChanged;
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
+    return TextField(
       obscureText: obscureText!,
-      validator: (data) {
-        if (data!.isEmpty) {
-          return "field is required";
-        }
-        return null;
-      },
+      keyboardType: inputType,
+
       onChanged: onChanged,
       decoration: InputDecoration(
         hintText: hinttext,
