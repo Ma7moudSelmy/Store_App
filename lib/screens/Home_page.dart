@@ -15,7 +15,7 @@ class HomePage extends StatelessWidget {
         actions: [
           IconButton(
             onPressed: () {},
-            icon: Icon(FontAwesomeIcons.cartPlus, color: Colors.black),
+            icon: Icon(Icons.shopping_cart, color: Colors.black),
           ),
         ],
         backgroundColor: Colors.white,
